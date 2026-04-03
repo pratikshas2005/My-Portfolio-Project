@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+        integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-image: linear-gradient(90deg, #74D7BB, #53C8B6, #35A99C);
+    background-color: transparent;
+}
+.logo {
+    padding: 0 5rem;
+}
+.logo .logo-heading {
+    color: #fff;
+}
+
+.menu {
+    padding: 0 5rem;
+}
+
+.hamburger {
+    display: none;
+    color: #fff;
+    font-size: 25px;
+}
+.cross-icon {
+    display: none;
+}
+.menu .menu-list {
+    display: flex;
+    list-style: none;
+}
+.menu-list .menu-list-items {
+    padding: 0.5rem 1rem;
+}
+
+@media screen and (min-width: 856px) and (max-width: 1024px) {
+    .menu-list .menu-list-items {
+        padding: 0.5rem 0.3rem;
+    }
+}
+
+.hero {
+    background-image: url('./assets/white\ bg.png');
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    margin: 4.8rem 0;
+}
+.sub-heading{
+    color: #000;
+}
+.hero .intro {
+    text-align: center;
+    margin: 0 5rem;
+}
+.hero .intro-buttons {
+    margin: 2rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.about {
+    display: flex;
+    align-items: center;
+    background-image: linear-gradient(45deg, #363D73, #2794B3);
+    justify-content: space-between;
+    width: 100%;
+}
+.about .about-text {
+    width: 450px;
+    color: #fff;
+    padding: 5rem 1rem 5rem 5rem;
+}
+.about .about-image img {
+    height: 400px;
+    width: 450px;
+    padding: 5rem 5rem 5rem 1rem;
+}
+
+.portfolio {
+    margin: 4.8rem 0;
+    padding: 0 5rem;
+}
+.port-card {
+    padding: 0 !important;
+    background: none !important;
+    border: 2px solid #000;
+}
+
+.port-card .image {
+    width: 100%;
+}
+.port-card .image img {
+    height: 200px;
+    width: 100%;
+    border-top-right-radius: 20px;
+    border-top-left-radius: 20px;
+}
+
+.services {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    margin: 4.8rem 0;
+    padding: 0 5rem;
+}
+.my-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 2rem 0;
+}
+.my-row .my-col {
+    text-align: center;
+    width: 30%;
+}
+.my-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background-image: linear-gradient(#74D7BB, #53C8B6, #35A99C);
+    padding: 1rem;
+}
+.icon {
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+    background-color: #363D73;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.icon svg {
+    font-size: 30px;
+    color: #fff;
+}
+
+.contact {
+    padding: 0 5rem;
+}
+.contact-content {
+    display: flex;
+    margin: 3rem 0;
+    justify-content: space-between;
+}
+.contact-form-container {
+    width: 50%;
+}
+.contact-form {
+    display: flex;
+    flex-direction: column;
+}
+.contact-form .form-controls {
+    width: 80%;
+    padding: 10px 0;
+    margin: 1.67rem 0;
+}
+.contact-form .form-btn {
+    width: 83%;
+}
+.contact-details {
+    width: 50%;
+}
+
+.resume {
+  padding: 50px;
+  text-align: center;
+  justify-content: center;
+}
+
+
+.resume-modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+}
+
+.resume-content {
+    background: #fff;
+    margin: 5% auto;
+    padding: 20px;
+    width: 80%;
+    border-radius: 10px;
+}
+
+.close-btn {
+    float: right;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.section-title {
+  margin-bottom: 20px;
+}
+
+.resume-box {
+    display: flex;
+  width: 100%;
+  margin: auto;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  justify-content: center;
+}
+
+.footer {
+    background-color: #000;
+    color: #fff;
+    padding: 2rem;
+}
+.footer-list-items {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    width: 50px;
+    margin: 1rem 1rem 0 1rem;
+    border-radius: 50%;
+    background-color: #53C8B6;
+}
+.footer-links {
+    font-size: 24px;
+    color: #fff;
+    text-decoration: none;
+}
+.social-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.footer-menu {
+    padding: 0 5rem;
+}
+.footer-menu .footer-menu-list {
+    display: flex;
+    list-style: none;
+}
+
+.greet-heading {
+    font-size: 1.3rem;
+    font-weight: lighter;
+    margin: 0;
+    letter-spacing: 1px;
+}
+.my-heading {
+    font-size: 2.5rem;
+    margin: 0;
+}
+.sub-heading {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #ccc;
+    font-weight: lighter;
+}
+.links:hover {
+    border-bottom: 2px solid #fff;
+}
+
+.links {
+    border-bottom: 2px solid transparent;
+    transition: all 0.25s;
+    padding: 5px;
+    text-decoration: none;
+    color: #fff;
+}
+.btn {
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    border: none;
+}
+.common-btn {
+    background-color: #35A99C;
+    color: #fff;
+    border: 2px solid #35A99C;
+    transition: all 0.25s;
+}
+.common-btn:hover {
+    background-color: #fff;
+    color: #35A99C;
+    border: 2px solid #35A99C;
+    outline: none;
+}
+.ghost-btn {
+    background-color: #fff;
+    color: #35A99C;
+    border: 2px solid #35A99C;
+    outline: none;
+}
+.ghost-btn:hover {
+    background-color: #35A99C;
+    color: #fff;
+    transition: all 0.25s;
+    border: 2px solid #35A99C;
+}
+.heading-span {
+    font-weight: bolder;
+}
+
+.text-center {
+    text-align: center;
+}
+.small-para {
+    font-size: 14px;
+    color: #fff;
+}
+.white-text {
+    color: #fff;
+}
+.blue-text {
+    color: #363D73;
+}
+</style>
+
+<body>
+    
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <h2 class="logo-heading">My Portfolio</h2>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars hamburger-icon"></i>
+                <i class="fas fa-times cross-icon"></i>
+            </div>
+            <div class="menu">
+                <ul class="menu-list">
+                    <li class="menu-list-items">
+                        <a class="links" href="#home">
+                            Home</a>
+                    </li>
+                    <li class="menu-list-items">
+                        <a class="links" href="#portfolio">
+                            Skills</a>
+                    </li>
+                    <li class="menu-list-items">
+                        <a class="links" href="#about">
+                            About </a>
+                    </li>
+                    <li class="menu-list-items">
+                        <a class="links" href="#services">
+                            Project</a>
+                    </li>
+                    <li class="menu-list-items">
+                        <a class="links" href="#contact"> Contact Me
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    
+    <section id="home" class="hero">
+        <div class="intro">
+            <div class="headings">
+                <h3 class="greet-heading">Hello, I'm </h3>
+                <h1 class="my-heading">Pratiksha</h1>
+                <h4 class="sub-heading .text-dark ">
+                    A Software Engineer 
+                </h4>
+            </div>
+            <div class="intro-buttons">
+                <button class="btn common-btn">Hire Me</button>
+                <!--<button class="btn ghost-btn">resume</button>-->
+                <button class="btn ghost-btn" onclick="openResume()">Resume</button>
+            </div>
+        </div>
+    </section>
+    
+    <section class="portfolio" id="portfolio">
+        <div class="portfolio-heading">
+            <h1 class="my-heading text-center">My Skills</h1>
+        </div>
+        <div class="portfolio-content">
+            <div class="my-row">
+                <div class="my-col">
+                    <div class="my-card port-card">
+                        <div class="image">
+                            <img src="https://dvg5hr78c8hf1.cloudfront.net/2016/06/17/13/29/43/32f955bf-7035-4fea-b138-2556d3f094bb/1*qpKq2ZXmplf16aZfMep2AQ.jpeg" alt="HTML">
+                        </div>
+                        <h3 class="greet-heading blue-text">HTML</h3>
+                        <p class="small-para blue-text">Designing</p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card port-card">
+                        <div class="image">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn7KSPuJqi0NZBehaUDEJ5kX8oLvZA4Bb_FQ&s" alt="Web Development Image">
+                        </div>
+                        <h3 class="greet-heading blue-text">
+                            CSS
+                        </h3>
+                        <p class="small-para blue-text">CSS</p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card port-card">
+                        <div class="image">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRss-86vRuxOArrVRmMgerLZ5pi8yCs6U7zsQ&s" alt="Javascript">
+                        </div>
+                        <h3 class="greet-heading blue-text">JavaScript</h3>
+                        <p class="small-para blue-text">Interactive Webpage</p>
+                    </div>
+                </div>
+            </div>
+            <div class="my-row">
+                <div class="my-col">
+                    <div class="my-card port-card">
+                        <div class="image">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYxbb6SR81a9Fe_hBTvejMWf7iwJ3YIgqffw&s" alt="Content Writting Image">
+                        </div>
+                        <h3 class="greet-heading blue-text">
+                            Core java
+                        </h3>
+                        <p class="small-para blue-text">Backend</p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card port-card">
+                        <div class="image">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgUIxZloNiw4PDSSCV3jYwk9AeHYXx9EduVQ&s" alt="Wordpress Image">
+                        </div>
+                        <h3 class="greet-heading blue-text">
+                            C++
+                        </h3>
+                        <p class="small-para blue-text">
+                            Backend  
+                        </p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card port-card">
+                        <div class="image">
+                            <img src="https://media.licdn.com/dms/image/v2/D5612AQGCsn40fwy10g/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1728353641361?e=2147483647&v=beta&t=kzfqm82_7BxE-eh7eybEiFotXY6Ims9hZRBj9YNjnIc" alt="C image">
+                        </div>
+                        <h3 class="greet-heading blue-text">
+                            C Language
+                        </h3>
+                        <p class="small-para blue-text">Backend</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="about" class="about">
+        <div class="about-text">
+            <h1 class="my-heading">About Me</h1>
+            <p class="lead-para">
+               A motivated and results-driven Bachelor of Computer Applications (BCA) student with strong programming skills in Java, C, and C++. Looking to leverage my knowledge in computer applications, project management, and problem-solving skills to contribute effectively to an organization's growth. Eager to learn and collaborate within a dynamic and challenging environment.
+            </p>
+            <p>
+               I have a good understanding of front-end development and continuously work on improving my problem-solving skills and coding knowledge. I believe in writing clean, efficient code and creating user-friendly designs.
+
+            I am a quick learner, a team player, and someone who values time management and continuous growth. My goal is to build impactful applications and grow as a professional developer in the tech industry.
+            </p>
+        </div>
+        <div class="about-image">
+            <img src="./assets/about.png" alt="About Image">
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="services-heading">
+            <h1 class="my-heading text-center">My Project</h1>
+        </div>
+        <div class="services-content">
+            <div class="my-row">
+                <div class="my-col">
+                    <div class="my-card">
+                        <div class="icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h3 class="greet-heading blue-text">code ediotor</h3>
+                        <p class="small-para">
+                            This code editor project allows users to write, edit, and preview code in real time. It supports HTML, CSS, and JavaScript, providing a clean and responsive interface. The editor is designed to enhance user experience, making coding simple and efficient for beginners and developers while improving productivity and creativity.
+                        </p>
+                        <p class="small-para">
+                            The project includes features like syntax highlighting, live preview, and basic error detection. It helps users practice coding effectively and understand output instantly. This interactive platform improves problem solving skills and encourages learning by doing, making it useful for students, beginners, and aspiring web developers.
+                        </p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card">
+                        <div class="icon">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 class="greet-heading blue-text">
+                            to do list Application
+                        </h3>
+                        <p class="small-para">
+                           This to-do list application helps users manage daily tasks efficiently and stay organized. It allows users to add, update, and delete tasks easily. The interface is simple and responsive, making it accessible on different devices. It helps users prioritize work and improve their productivity in a structured and effective way. 
+                        </p>
+                        <p class="small-para">
+                            The application includes features like task completion status, deadlines, and reminders. Users can track their progress and manage time better. It is designed to be user-friendly and interactive. This project helps beginners understand basic CRUD operations and improves their practical knowledge of web development concepts and user interface design.
+                        </p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card">
+                        <div class="icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="greet-heading blue-text">Hotel Managment </h3>
+                        <p class="small-para">
+                            This hotel management system is designed to handle daily hotel operations efficiently. It manages room bookings, customer information, and availability in a systematic way. The system reduces manual work and ensures accurate record keeping. It provides a simple interface that helps staff perform tasks quickly and improves overall service quality.
+                        </p>
+                        <p class="small-para">
+                            The system includes features like check-in, check-out, billing, and room status tracking. It stores data securely and allows easy access when needed. This project improves management efficiency and reduces errors. It also helps developers understand real-world applications of database management and system design in hospitality industry environments.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="my-row">
+                <div class="my-col">
+                    <div class="my-card">
+                        <div class="icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <h3 class="greet-heading blue-text">
+                            Accounting ledger
+                        </h3>
+                        <p class="small-para">
+                            This accounting ledger system helps manage financial records in an organized and efficient manner. It records transactions such as income and expenses accurately. The system simplifies bookkeeping tasks and reduces manual calculation errors. It provides a structured way to maintain financial data and supports better understanding of accounting concepts for users.
+                        </p>
+                        <p class="small-para">
+                            The system includes features like balance tracking, transaction history, and report generation. Users can analyze financial data easily and make informed decisions. It ensures data security and accuracy. This project helps in learning financial management systems and enhances skills related to data handling, calculations, and structured record keeping.
+                        </p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card">
+                        <div class="icon">
+                            <i class="fab fa-wordpress-simple"></i>
+                        </div>
+                        <h3 class="greet-heading blue-text">
+                            Placement Agencey
+                        </h3>
+                        <p class="small-para">
+                            This placement agency system helps connect job seekers with suitable employers efficiently. It manages candidate details, resumes, and job listings in an organized way. The system simplifies the recruitment process and saves time for both applicants and companies. It provides a user-friendly interface for smooth navigation and better experience.
+                        </p>
+                        <p class="small-para">
+                            The system includes features like job application tracking, profile management, and search functionality. It helps recruiters find suitable candidates quickly and efficiently. Job seekers can explore opportunities based on their skills. This project improves understanding of real-world recruitment systems and enhances development skills in database and user interface design.
+                        </p>
+                    </div>
+                </div>
+                <div class="my-col">
+                    <div class="my-card">
+                        <div class="icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3 class="greet-heading blue-text">
+                            Portfolio
+                        </h3>
+                        <p class="small-para">
+                            This portfolio website showcases my skills, projects, and personal information in a professional way. It is designed using HTML, CSS, and JavaScript with a responsive layout. The website highlights my work, experience, and achievements, helping me create a strong online presence and making it easier for recruiters to evaluate my profile.
+                        </p>
+                        <p class="small-para">
+                            The website includes sections like about me, projects, skills, and contact form. It provides smooth navigation and an attractive user interface. This project helps improve front-end development skills and design understanding. It also demonstrates my ability to build real-world applications and present my work effectively to potential employers
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Popup -->
+<div id="resumeModal" class="resume-modal">
+    <div class="resume-content">
+        <span class="close-btn" onclick="closeResume()">&times;</span>
+
+        <iframe 
+            src="./assets/Pratiksha Shirsath Resume (1).pdf" 
+            width="100%" 
+            height="500px">
+        </iframe>
+    </div>
+</div>
+
+
+    <section class="contact" id="contact">
+        <div class="contact-heading">
+            <h1 class="my-heading text-center">Contact Me</h1>
+        </div>
+        <div class="contact-content">
+            <div class="contact-form-container">
+                <h1 class="greet-heading">Get In Touch</h1>
+                <!--<form class="contact-form">-->
+
+                    <form id="contact-form" class="contact-form">
+                        <input class="form-controls" type="text" placeholder="Your Name" name="fullName" id="fullName" required>
+
+                        <input class="form-controls" type="email" placeholder="Your Email" name="emailid" id="emailid" required>
+
+                         <input class="form-controls" type="text" placeholder="Your Phone" name="phone" id="phone">
+
+                        <textarea class="form-controls" placeholder="Write your message" name="message" id="message" cols="30" rows="10" required></textarea>
+
+                        <input class="form-btn btn common-btn" type="submit" value="Send Message">
+                    </form>
+            </div>
+            <div class="contact-details">
+                <h1 class="greet-heading">My Contact Details</h1>
+                <div class="details">
+                    <h5 class="contact-heading">EMAIL</h5>
+                    <p class="contact-text">pshirsath2005@gmail.com</p>
+                </div>
+                <div class="details">
+                    <h5 class="contact-heading">PHONE</h5>
+                    <p class="contact-text">+91 7028232975</p>
+                </div>
+                <div class="details">
+                    <h5 class="contact-heading">FAX</h5>
+                    <p class="contact-text">+91 7028232975</p>
+                </div>
+                <div class="details">
+                    <h5 class="contact-heading">ADDRESS</h5>
+                    <p class="contact-text">303 kasba peth</p>
+                    <p>1st Floor </p>
+                    <p>Nirmala height's</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!---
+    <section class="resume">
+  <h2 class="section-title">My Resume</h2>
+
+  <div class="resume-box">
+    <iframe 
+      src="./assets/63fe9624-757c-4299-b42e-c248bab09f64.tmp" 
+      width="100%" 
+      height="600px">
+    </iframe>
+  </div>
+</section>
+-->
+    <footer class="footer">
+        <div class="footer-content text-center">
+            <h4>
+                Copyright © 2026 All rights reserved |
+                This portfolio website  is created
+                by Pratiksha.
+            </h4>
+            <div class="social-links">
+                <div class="footer-menu">
+                    <ul class="footer-menu-list">
+                        <li class="footer-list-items">
+                            <a class="footer-links" href="#">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                        </li>
+                        <li class="footer-list-items">
+                            <a class="footer-links" href="#">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </li>
+                        <li class="footer-list-items">
+                            <a class="footer-links" href="#">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </li>
+                        <li class="footer-list-items">
+                            <a class="footer-links" href="#">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"
+        integrity="sha512-uKQ39gEGiyUJl4AI6L+ekBdGKpGw4xJ55+xyJG7YFlJokPNYegn9KwQ3P8A7aFQAUtUsAQHep+d/lrGqrbPIDQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+        </script>
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        (function () {
+    emailjs.init("tjl2pufUYx0evdDw0"); // replace with your public key
+})();
+document.getElementById("contact-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    emailjs.sendForm("service_udb4qka", "template_gsjra0x", this)
+        .then(function () {
+            alert("Message sent successfully ✅");
+            document.getElementById("contact-form").reset();
+        }, function (error) {
+            alert("Failed to send message ❌");
+            console.log(error);
+        });
+});
+    </script>
+
+    <script>
+function openResume() {
+    document.getElementById("resumeModal").style.display = "block";
+}
+
+function closeResume() {
+    document.getElementById("resumeModal").style.display = "none";
+}
+</script>
+</body>
+
+</html>
